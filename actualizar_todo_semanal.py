@@ -65,7 +65,7 @@ if os.path.exists('history_snapshots.json'):
         history_snapshots = json.load(hf)
 
 today_str = datetime.datetime.now().strftime('%d/%m/%Y')
-for fn in ("index.html", "Presentacio_Junta_CH_Igualada.html", os.path.join("junta-chi-2026", "index.html")):
+for fn in ("index.html", "Presentacio_Junta_CH_Igualada.html", os.path.join("junta-chi-2026", "index.html"), r"C:\Users\rafac\.gemini\antigravity\brain\03f462e7-a34e-4d2e-bf5d-d10ca115bb8d\Presentacio_Junta_CH_Igualada.html"):
     if os.path.exists(fn):
         with open(fn, "r", encoding="utf-8") as f:
             h = f.read()

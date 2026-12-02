@@ -86,18 +86,18 @@
     </div>
     <div class="card-white rounded-xl p-4 shadow-sm">
       <div class="text-xs font-bold uppercase text-slate-600">Vídeos Publicats</div>
-      <div class="text-2xl font-black mt-1">181 <span class="text-xs font-bold text-emerald-600">(#21 FCH)</span></div>
+      <div class="text-2xl font-black mt-1">184 <span class="text-xs font-bold text-emerald-600">(#18 FCH)</span></div>
       <div class="text-xs text-slate-600 mt-1">+82 partits locals → <b>263 víd.</b></div>
     </div>
     <div class="card-white rounded-xl p-4 shadow-sm">
       <div class="text-xs font-bold uppercase text-slate-600">Visites Totals</div>
-      <div class="text-2xl font-black mt-1">48.430 <span class="text-xs font-bold text-emerald-600">(#24)</span></div>
-      <div class="text-xs text-slate-600 mt-1">Mitjana: <b>267,6 vis. / vídeo</b></div>
+      <div class="text-2xl font-black mt-1">49.949 <span class="text-xs font-bold text-emerald-600">(#29)</span></div>
+      <div class="text-xs text-slate-600 mt-1">Mitjana: <b>271,5 vis. / vídeo</b></div>
     </div>
     <div class="bg-white border-2 rounded-xl p-4 shadow-md" style="border-color:#0101FD;">
       <div class="text-xs font-bold uppercase" style="color:#0101FD;">Hores Vistes Anuals (12m)</div>
-      <div class="text-2xl font-black mt-1">3.753 h <span class="text-xs font-bold text-amber-600">(93,8%)</span></div>
-      <div class="text-xs text-slate-600 mt-1">Falten només <b>247 h/any</b> per 4.000 h</div>
+      <div class="text-2xl font-black mt-1">3.871 h <span class="text-xs font-bold text-amber-600">(96,8%)</span></div>
+      <div class="text-xs text-slate-600 mt-1">Falten només <b>129 h/any</b> per 4.000 h</div>
     </div>
     <div class="bg-white border-2 shadow-md rounded-xl p-4 shadow-sm" style="border-color:#0101FD;">
       <div class="text-xs font-bold uppercase" style="color:#0101FD;">Ràtio Subs / Equip</div>
@@ -184,34 +184,9 @@
         <!-- GROWTH GAP PROGRESS CARD -->
         <div class="card-white rounded-2xl p-5 shadow-sm">
           <h3 class="text-base font-black mb-1">🎯 El Camí cap als 1.000 Subscriptors (Partner YouTube)</h3>
-          <p class="text-xs text-slate-600 mb-4">YouTube exigeix 2 requisits per activar la monetització directa (AdSense): <b>4.000 hores</b> i <b>1.000 subscriptors</b>.</p>
+          <p class="text-xs text-slate-600 mb-4">YouTube exigeix 2 requisits per activar la monetització directa (AdSense): <b>4.000 hores anuals</b> i <b>1.000 subscriptors</b>.</p>
 
-          <div class="space-y-4">
-            <div>
-              <div class="flex justify-between text-xs font-bold mb-1">
-                <span>1. Hores de Visualització Anuals — Últims 12 mesos (3.753 h / 4.000 h)</span>
-                <span class="text-amber-600 font-black">93,8% (Falten només 247 h/any!)</span>
-              </div>
-              <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden border border-slate-300">
-                <div class="h-full bg-amber-500 rounded-full" style="width:93.8%;"></div>
-              </div>
-            </div>
-
-            <div>
-              <div class="flex justify-between text-xs font-bold mb-1">
-                <span>2. Subscriptors Actuals (311 / 1.000 subs)</span>
-                <span style="color:#0101FD;">31,1% (Falten 689 subs)</span>
-              </div>
-              <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden border border-slate-300">
-                <div class="h-full rounded-full" style="width:31.1%;background:linear-gradient(90deg, #0101FD 0%, #FFFF00 100%);"></div>
-              </div>
-            </div>
-
-            <div class="p-3.5 rounded-xl sub-box text-xs space-y-1.5">
-              <div class="font-bold">💡 Per què tenim tant marge de creixement?</div>
-              <p class="text-slate-600">Som el <b>#21 de Catalunya en vídeos (181)</b> i el <b>#24 en visites (48.430)</b>, però el <b>#33 en subscriptors (311)</b>. Si igualem els <b>~91 subscriptors per cadascun dels nostres 11 equips</b> (com fan OAR Gràcia, CH Egara o UE Sarrià), superem els <b>1.000 subscriptors</b> automàticament.</p>
-            </div>
-          </div>
+          <div id="partner-progress-box" class="space-y-4"></div>
         </div>
       </div>
     </div>
@@ -719,9 +694,9 @@
       document.getElementById('lbl-partits').textContent = `${partits} partits / temp.`;
       document.getElementById('lbl-subs').textContent = `${fmtInt(subs)} subscriptors ${subs >= 1000 ? '(Partner ✓)' : '(No Partner)'}`;
 
-      const nuevasVisitas = Math.round(partits * 267.6);
+      const nuevasVisitas = Math.round(partits * (CHI ? CHI.vpw : 271.5));
       const adsAnual = subs >= 1000 ? (nuevasVisitas / 1000.0) * 2.0 : 0.0;
-      const adsHist = subs >= 1000 ? (48430 / 1000.0) * 2.0 : 0.0;
+      const adsHist = subs >= 1000 ? ((CHI ? CHI.views : 49949) / 1000.0) * 2.0 : 0.0;
 
       const patMes = comercios * cuota;
       const patAnual = patMes * 10; // 10 mesos de competició
@@ -825,7 +800,46 @@
           <div class="text-2xl font-black mt-1">${fmtInt(CHI.hrs)} h <span class="text-xs font-bold text-amber-600">(${fmtDec(pctHrs, 1)}%)</span></div>
           <div class="text-xs text-slate-600 mt-1">Falten només <b>${fmtInt(Math.max(0, 4000 - CHI.hrs))} h/any</b> per 4.000 h</div>
         `;
+        kpiCards[5].innerHTML = `
+          <div class="text-xs font-bold uppercase" style="color:#0101FD;">Ràtio Subs / Equip</div>
+          <div class="text-2xl font-black mt-1">${fmtDec(CHI.spe, 1)} <span class="text-xs font-normal text-slate-600">subs/eq</span></div>
+          <div class="text-xs text-slate-600 mt-1">Objectiu 1k: <b>${fmtDec(1000 / Math.max(1, CHI.eq), 1)} subs/equip</b></div>
+        `;
       }
+      const progBox = document.getElementById('partner-progress-box');
+      if (progBox && CHI) {
+        const pctH = Math.min(100, (CHI.hrs / 4000) * 100);
+        const faltH = Math.max(0, 4000 - CHI.hrs);
+        const pctS = Math.min(100, (CHI.subs / 1000) * 100);
+        const faltS = Math.max(0, 1000 - CHI.subs);
+        progBox.innerHTML = `
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span>1. Hores de Visualització Anuals — Últims 12 mesos (${fmtInt(CHI.hrs)} h / 4.000 h)</span>
+                <span class="${faltH <= 0 ? 'text-emerald-600' : 'text-amber-600'} font-black">${fmtDec(pctH, 1)}% (${faltH <= 0 ? 'Completat ✓' : 'Falten només ' + fmtInt(faltH) + ' h/any!'})</span>
+              </div>
+              <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden border border-slate-300">
+                <div class="h-full ${faltH <= 0 ? 'bg-emerald-500' : 'bg-amber-500'} rounded-full bar-anim" style="width:${pctH.toFixed(1)}%;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span>2. Subscriptors Actuals (${fmtInt(CHI.subs)} / 1.000 subs)</span>
+                <span style="color:#0101FD;" class="font-black">${fmtDec(pctS, 1)}% (${faltS <= 0 ? 'Completat ✓' : 'Falten ' + fmtInt(faltS) + ' subs'})</span>
+              </div>
+              <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden border border-slate-300">
+                <div class="h-full rounded-full bar-anim" style="width:${pctS.toFixed(1)}%;background:linear-gradient(90deg, #0101FD 0%, #FFFF00 100%);"></div>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl sub-box text-xs space-y-1.5">
+              <div class="font-bold">💡 Per què tenim tant marge de creixement?</div>
+              <p class="text-slate-600">Som el <b>#${rVids} de Catalunya en vídeos (${fmtInt(CHI.vids)})</b> i el <b>#${rViews} en visites (${fmtInt(CHI.views)})</b>, però el <b>#${rSubs} en subscriptors (${fmtInt(CHI.subs)})</b>. Si igualem els <b>~91 subscriptors per cadascun dels nostres ${CHI.eq} equips</b> (com fan OAR Gràcia, CH Egara o UE Sarrià), superem els <b>1.000 subscriptors</b> automàticament.</p>
+            </div>
+        `;
+      }
+
     }
 
     function initEvolutionSelectors() {
