@@ -1,0 +1,194 @@
+{
+  "extracted_at": "04/12/2026 06:01",
+  "channel_id": "UCFsb_GMIHJXjTtFHf2SHBow",
+  "monetization": {
+    "subs_exact": 312,
+    "eligible_watch_hours_365d": 3505.0,
+    "as_of_date": "28 de nov. 2026"
+  },
+  "audience_28d": {
+    "tv_pct": 45.7,
+    "mobile_pct": 30.7,
+    "desktop_pct": 18.4,
+    "tablet_pct": 4.7,
+    "unsubscribed_watch_pct": 62.8,
+    "subscribed_watch_pct": 37.2,
+    "age_45_54_pct": 59.5
+  },
+  "period_28d": {
+    "views": 4878,
+    "watch_hours": 425.2,
+    "subs_net": 7,
+    "impressions": 27282,
+    "ctr_pct": 6.0
+  },
+  "top_videos_28d": [
+    {
+      "title": "29_11_2026 CLUB HANDBOL IGUALADA MATI",
+      "duration": "5:52:37",
+      "views": 580,
+      "watch_hours": 40.9,
+      "subs_gained": 0,
+      "impressions": 3067,
+      "ctr_pct": 6.0
+    },
+    {
+      "title": "Jorba Sola - Chalito Esportiu Castelldefels",
+      "duration": "1:58:50",
+      "views": 521,
+      "watch_hours": 97.9,
+      "subs_gained": 0,
+      "impressions": 1379,
+      "ctr_pct": 10.2
+    },
+    {
+      "title": "21_11_2026 CLUB HANDBOL IGUALADA",
+      "duration": "4:11:35",
+      "views": 405,
+      "watch_hours": 31.0,
+      "subs_gained": 1,
+      "impressions": 2084,
+      "ctr_pct": 6.4
+    },
+    {
+      "title": "JORBA SOLA - HANDBOL SANT JOAN DESPI C",
+      "duration": "3:21:45",
+      "views": 346,
+      "watch_hours": 47.4,
+      "subs_gained": 0,
+      "impressions": 1313,
+      "ctr_pct": 10.0
+    },
+    {
+      "title": "7_11_2026 CLUB HANDBOL IGUALADA",
+      "duration": "4:50:15",
+      "views": 296,
+      "watch_hours": 28.5,
+      "subs_gained": 2,
+      "impressions": 1970,
+      "ctr_pct": 5.9
+    },
+    {
+      "title": "14_11_2026 CLUB HANDBOL IGUALADA TARDA",
+      "duration": "2:25:40",
+      "views": 273,
+      "watch_hours": 19.8,
+      "subs_gained": 0,
+      "impressions": 1204,
+      "ctr_pct": 10.0
+    },
+    {
+      "title": "29_11_2026 CLUB HANDBOL IGUALADA TARDA",
+      "duration": "4:09:09",
+      "views": 267,
+      "watch_hours": 42.8,
+      "subs_gained": 0,
+      "impressions": 904,
+      "ctr_pct": 10.1
+    },
+    {
+      "title": "JORBA SOLA - C. A. SABADELL HANDBOL",
+      "duration": "1:44:47",
+      "views": 248,
+      "watch_hours": 32.0,
+      "subs_gained": 0,
+      "impressions": 886,
+      "ctr_pct": 10.5
+    }
+  ],
+  "period_90d": {
+    "views": 14119,
+    "watch_hours": 1355.9,
+    "subs_net": 39,
+    "impressions": 77986,
+    "ctr_pct": 6.2
+  },
+  "period_365d": {
+    "views": 32503,
+    "watch_hours": 3696.6,
+    "subs_net": 165,
+    "impressions": 267080,
+    "ctr_pct": 5.7
+  },
+  "top_videos_365d": [
+    {
+      "title": "18_10_2026 CLUB HANDBOL IGUALADA TARDA",
+      "duration": "5:10:56",
+      "views": 1213,
+      "watch_hours": 173.5,
+      "subs_gained": 2,
+      "impressions": 3899,
+      "ctr_pct": 10.8
+    },
+    {
+      "title": "CLUB HANDBOL IGUALADA 19_09_2026",
+      "duration": "5:33:05",
+      "views": 944,
+      "watch_hours": 83.6,
+      "subs_gained": 0,
+      "impressions": 3360,
+      "ctr_pct": 9.8
+    },
+    {
+      "title": "CLUB HANDBOL IGUALADA 27_09_2026",
+      "duration": "5:33:07",
+      "views": 829,
+      "watch_hours": 114.1,
+      "subs_gained": 1,
+      "impressions": 3378,
+      "ctr_pct": 9.1
+    },
+    {
+      "title": "18_10_2026 CLUB HANDBOL IGUALADA",
+      "duration": "6:43:31",
+      "views": 807,
+      "watch_hours": 68.9,
+      "subs_gained": 0,
+      "impressions": 4190,
+      "ctr_pct": 7.4
+    },
+    {
+      "title": "21-03-2026 TARDA D'HANDBOL",
+      "duration": "6:48:34",
+      "views": 686,
+      "watch_hours": 117.8,
+      "subs_gained": 1,
+      "impressions": 3208,
+      "ctr_pct": 11.8
+    },
+    {
+      "title": "PRESENTACIÓ TEMPORADA 2026 - 2027",
+      "duration": "4:47:55",
+      "views": 660,
+      "watch_hours": 108.3,
+      "subs_gained": 2,
+      "impressions": 2014,
+      "ctr_pct": 13.5
+    },
+    {
+      "title": "MATI D'HANDBOL 10/05/2026",
+      "duration": "6:07:50",
+      "views": 633,
+      "watch_hours": 112.1,
+      "subs_gained": 0,
+      "impressions": 3270,
+      "ctr_pct": 9.5
+    },
+    {
+      "title": "MONTAGGIO CLUB HANDBOL IGUALADA A - CH PALAUTORDERA - SALICRU",
+      "duration": "2:14:01",
+      "views": 600,
+      "watch_hours": 74.9,
+      "subs_gained": 1,
+      "impressions": 6617,
+      "ctr_pct": 3.7
+    }
+  ],
+  "period_lifetime": {
+    "views": 50710,
+    "watch_hours": 5074.2,
+    "subs_net": 311,
+    "impressions": 396239,
+    "ctr_pct": 5.7
+  }
+}

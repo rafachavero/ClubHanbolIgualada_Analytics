@@ -1,4 +1,5 @@
-﻿import json
+import os
+import json
 import re
 import csv
 import time
@@ -46,10 +47,28 @@ def parse_spanish_num(txt):
         return int(re.sub(r'[^\d]', '', val_str))
 
 def compute_financials(c):
+    # Override Club Handbol Igualada (100220) with 100% REAL YouTube Studio metrics if available
+    if int(c.get('id_club') or 0) == 100220 and os.path.exists('chi_studio_metrics.json'):
+        try:
+            st = json.load(open('chi_studio_metrics.json', 'r', encoding='utf-8'))
+            mon = st.get('monetization', {})
+            p365 = st.get('period_365d', {})
+            plife = st.get('period_lifetime', {})
+            if mon.get('subs_exact'):
+                c['suscriptores_yt'] = int(mon['subs_exact'])
+            if plife.get('views'):
+                c['visitas_totales_yt'] = int(plife['views'])
+            if p365.get('watch_hours'):
+                c['horas_studio_exact_365d'] = float(p365['watch_hours'])
+            if mon.get('eligible_watch_hours_365d'):
+                c['horas_guanys_aptes_365d'] = float(mon['eligible_watch_hours_365d'])
+            c['fuente_canal_yt'] = "100% Real YouTube Studio (@CHIOFICIAL)"
+        except Exception:
+            pass
     subs = int(c.get('suscriptores_yt') or 0)
     views = int(c.get('visitas_totales_yt') or 0)
     vids = int(c.get('videos_yt') or 0)
-    hrs = round(views * 0.0775, 1) # Hores de visualització anuals (últims 12 mesos)
+    hrs = float(c['horas_studio_exact_365d']) if int(c.get('id_club') or 0) == 100220 and c.get('horas_studio_exact_365d') else round(views * 0.0729, 1)
 
     # 1. AdSense YouTube (2,00 € RPM per cada 1.000 visites; només cobren els canals amb >= 1.000 subscriptors i >= 4.000 hores)
     adsense_teoric = round((views / 1000.0) * 2.00, 2)
@@ -326,7 +345,7 @@ for s_idx, snap in enumerate(history_snapshots):
         subs = int(m_vals.get('subs') or 0)
         views = int(m_vals.get('views') or 0)
         vids = int(m_vals.get('vids') or 0)
-        hrs = float(m_vals.get('hrs') or round(views * 0.0775, 1))
+        hrs = float(m_vals.get('hrs') or round(views * 0.0729, 1))
         p_vals = prev_s_clubs.get(cid_str, m_vals)
         d_subs = subs - int(p_vals.get('subs', subs) or 0)
         d_views = views - int(p_vals.get('views', views) or 0)

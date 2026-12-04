@@ -8,6 +8,12 @@ import datetime
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 SPREADSHEET_ID = "1yK44SJNg9cj_FegfC1UkYfZOctvKKV_Vv8PF4H5HRr4"
 
+print("0. Extraient mètriques internes 100% reals de YouTube Studio per a @CHIOFICIAL...")
+try:
+    subprocess.run([sys.executable, "extract_chi_studio.py"], check=False)
+except Exception as e:
+    print("Avís YouTube Studio:", e)
+
 print("1. Extraient mètriques actualitzades de YouTube per als 99 clubs FCH...")
 subprocess.run([sys.executable, "weekly_fch_youtube_report.py", "--refresh"], check=True)
 
@@ -59,6 +65,11 @@ for c in clubs:
         'tot_1000': float(c.get('total_amb_1000subs_eur') or 0.0),
     })
 
+studio_metrics = {}
+if os.path.exists('chi_studio_metrics.json'):
+    with open('chi_studio_metrics.json', 'r', encoding='utf-8') as sf:
+        studio_metrics = json.load(sf)
+
 history_snapshots = []
 if os.path.exists('history_snapshots.json'):
     with open('history_snapshots.json', 'r', encoding='utf-8') as hf:
@@ -71,6 +82,8 @@ for fn in ("index.html", "Presentacio_Junta_CH_Igualada.html", os.path.join("jun
             h = f.read()
         h = re.sub(r'const CLUBS = \[.*?\];', 'const CLUBS = ' + json.dumps(compact_clubs, ensure_ascii=False) + ';', h, flags=re.DOTALL)
         h = re.sub(r'const HISTORY = \[.*?\];', 'const HISTORY = ' + json.dumps(history_snapshots, ensure_ascii=False) + ';', h, flags=re.DOTALL)
+        if studio_metrics:
+            h = re.sub(r'const STUDIO = \{.*?\};', 'const STUDIO = ' + json.dumps(studio_metrics, ensure_ascii=False) + ';', h, flags=re.DOTALL)
         h = re.sub(r'Actualitzat: \d{2}/\d{2}/\d{4}', f'Actualitzat: {today_str}', h)
         with open(fn, "w", encoding="utf-8") as f:
             f.write(h)
@@ -82,6 +95,9 @@ if os.path.exists(chrome_path):
     pdf_out = os.path.abspath("Informe_Junta_Club_Handbol_Igualada.pdf")
     html_in = os.path.abspath("Informe_Junta_Club_Handbol_Igualada.html")
     subprocess.run([chrome_path, "--headless", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={pdf_out}", html_in], check=False)
+
+if os.path.exists("build_pptx.py"):
+    subprocess.run([sys.executable, "build_pptx.py"], check=False)
 
 print("5. Pujant canvis a GitHub Pages (ClubHanbolIgualada_Analytics)...")
 subprocess.run(["git", "add", "-A"], check=False)

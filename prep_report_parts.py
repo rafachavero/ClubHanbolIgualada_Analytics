@@ -15,7 +15,7 @@ rank_subs_pista = next((i for i, c in enumerate(pista_clubs, 1) if int(c['id_clu
 rank_views_pista = next((i for i, c in enumerate(pista_by_views, 1) if int(c['id_club']) == CLUB_IGUALADA_ID), 0)
 rank_vids_pista = next((i for i, c in enumerate(pista_by_vids, 1) if int(c['id_club']) == CLUB_IGUALADA_ID), 0)
 
-chi_subs = int(chi.get('suscriptores_yt') or 311)
+chi_subs = int(chi.get('suscriptores_yt') or 312)
 chi_views = int(chi.get('visitas_totales_yt') or 48430)
 chi_vids = int(chi.get('videos_yt') or 181)
 chi_hrs = float(chi.get('horas_visualizacion_est') or 3753.2)
