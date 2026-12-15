@@ -107,8 +107,11 @@ def extract_chi_studio():
         try:
             # 1. Monetization / Earn page (exact YPP eligible public watch hours & exact subscribers)
             page.goto(f"https://studio.youtube.com/channel/{CHANNEL_ID}/monetization", wait_until="domcontentloaded", timeout=45000)
-            time.sleep(6)
-            mon_txt = page.inner_text("body")
+            for _ in range(8):
+                time.sleep(2)
+                mon_txt = page.inner_text("body")
+                if "hores de visualització aptes" in mon_txt:
+                    break
             m_subs = re.search(r"([\d\.]+)\s*subscriptors", mon_txt)
             m_hrs = re.search(r"([\d\.,]+)\s*hores de visualització aptes", mon_txt)
             m_date = re.search(r"a partir del dia:\s*([^\n]+)", mon_txt)
