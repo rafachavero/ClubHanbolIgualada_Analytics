@@ -51,14 +51,17 @@ def compute_financials(c):
     if int(c.get('id_club') or 0) == 100220 and os.path.exists('chi_studio_metrics.json'):
         try:
             st = json.load(open('chi_studio_metrics.json', 'r', encoding='utf-8'))
+            st_day = (st.get('extracted_at') or '').split(' ')[0]
+            today_day = datetime.datetime.now().strftime('%d/%m/%Y')
             mon = st.get('monetization', {})
             p365 = st.get('period_365d', {})
             plife = st.get('period_lifetime', {})
-            if mon.get('subs_exact'):
-                c['suscriptores_yt'] = int(mon['subs_exact'])
+            st_subs = int(mon.get('subs_exact') or plife.get('subs_net') or 0)
+            if st_subs:
+                c['suscriptores_yt'] = max(int(c.get('suscriptores_yt') or 0), st_subs) if st_day != today_day else st_subs
             if plife.get('views'):
-                c['visitas_totales_yt'] = int(plife['views'])
-            if p365.get('watch_hours'):
+                c['visitas_totales_yt'] = max(int(c.get('visitas_totales_yt') or 0), int(plife['views']))
+            if p365.get('watch_hours') and st_day == today_day:
                 c['horas_studio_exact_365d'] = float(p365['watch_hours'])
             if mon.get('eligible_watch_hours_365d'):
                 c['horas_guanys_aptes_365d'] = float(mon['eligible_watch_hours_365d'])

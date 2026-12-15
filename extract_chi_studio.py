@@ -78,24 +78,8 @@ def extract_chi_studio():
         "channel_id": CHANNEL_ID,
     }
     with sync_playwright() as p:
-        import tempfile, shutil
-        use_dir = PROFILE_DIR
-        tmp_dir_obj = None
-        if (PROFILE_DIR / "lockfile").exists():
-            print("chrome_profile is in use; cloning session cookies to temp profile...")
-            tmp_dir_obj = tempfile.TemporaryDirectory()
-            use_dir = Path(tmp_dir_obj.name)
-            (use_dir / "Default" / "Network").mkdir(parents=True, exist_ok=True)
-            for rel in ["Local State", "Default/Preferences", "Default/Network/Cookies"]:
-                src = PROFILE_DIR / rel
-                dst = use_dir / rel
-                if src.exists():
-                    try:
-                        shutil.copy2(src, dst)
-                    except Exception:
-                        pass
         context = p.chromium.launch_persistent_context(
-            user_data_dir=str(use_dir),
+            user_data_dir=str(PROFILE_DIR),
             channel="chrome",
             headless=True,
             user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
@@ -158,9 +142,6 @@ def extract_chi_studio():
 
         finally:
             context.close()
-            if tmp_dir_obj:
-                try: tmp_dir_obj.cleanup()
-                except Exception: pass
 
     with open("chi_studio_metrics.json", "w", encoding="utf-8") as f:
         json.dump(studio_data, f, ensure_ascii=False, indent=2)
